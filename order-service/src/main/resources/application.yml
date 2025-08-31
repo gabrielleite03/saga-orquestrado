@@ -1,0 +1,23 @@
+server:
+  port: 3000
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKER:localhost:9092}  #Configuaração principal que aponta para o cluster
+    topic:
+      start-saga: start-saga
+      notify-ending: notify-ending
+    consumer:
+      group-id: order-group #Grupo de consumidores do kafka
+      auto-offset-reset: latest #Quando ha a necessidade de reprocessar evento, earlest desde do inicio e lastest a partir do ultimo
+
+  data:
+    mongodb:
+      database: admin
+      uri: ${MONGO_DB_URI:mongodb://admin:123456@localhost:27017}
+
+logging:
+  level:
+    org:
+      apache:
+        kafka: OFF
